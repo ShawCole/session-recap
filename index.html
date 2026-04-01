@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ListMagic Session Recap — Apr 1, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --bg: #0a0a12; --surface: #12121e; --surface-2: #1a1a2a; --surface-3: #222236;
+  --border: #2a2a3e; --border-light: #3a3a52;
+  --text: #e4e4ef; --text-dim: #8888a8; --text-muted: #5a5a78;
+  --accent: #6366f1; --accent-light: #818cf8; --accent-glow: rgba(99,102,241,0.12);
+  --green: #22c55e; --green-glow: rgba(34,197,94,0.12);
+  --amber: #f59e0b; --amber-glow: rgba(245,158,11,0.12);
+  --red: #ef4444; --purple: #a855f7; --cyan: #06b6d4;
+  --font: 'Inter', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+html { font-size: 15px; scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+
+/* Terminal header */
+.terminal-bar { position: sticky; top: 0; z-index: 100; background: rgba(10,10,18,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--text-dim); }
+.terminal-dots { display: flex; gap: 6px; }
+.terminal-dots span { width: 10px; height: 10px; border-radius: 50%; }
+.dot-red { background: #ff5f57; } .dot-yellow { background: #febc2e; } .dot-green { background: #28c840; }
+.terminal-title { flex: 1; text-align: center; }
+.terminal-badge { background: var(--accent-glow); color: var(--accent-light); padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; border: 1px solid rgba(99,102,241,0.2); }
+
+/* Layout */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+section { padding: 64px 0; }
+.section-border { border-top: 1px solid var(--border); }
+
+/* Hero */
+.hero { padding: 80px 0 48px; text-align: center; }
+.hero-label { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent-light); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; line-height: 1.15; margin-bottom: 20px; background: linear-gradient(135deg, #e4e4ef 40%, var(--accent-light) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-sub { font-size: 1.1rem; color: var(--text-dim); max-width: 700px; margin: 0 auto 32px; line-height: 1.7; }
+.hero-stats { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; margin-top: 24px; }
+.hero-stat { text-align: center; }
+.hero-stat .val { font-size: 2rem; font-weight: 800; color: var(--accent-light); font-family: var(--mono); }
+.hero-stat .label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+/* Deliverables */
+.deliverable-row { display: flex; align-items: center; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.deliverable-row:last-child { border-bottom: none; }
+.del-status { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--green-glow); color: var(--green); border: 1px solid rgba(34,197,94,0.25); }
+.del-info { flex: 1; }
+.del-name { font-weight: 700; font-size: 0.95rem; }
+.del-detail { font-size: 0.8rem; color: var(--text-dim); margin-top: 2px; }
+.del-link { font-size: 0.8rem; font-weight: 600; color: var(--accent-light); text-decoration: none; padding: 5px 12px; border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; background: var(--accent-glow); white-space: nowrap; }
+.del-link:hover { background: rgba(99,102,241,0.2); }
+
+/* Framework */
+.framework-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 24px; }
+.fw-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 20px; text-align: center; }
+.fw-card .dim { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.fw-card .question { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 10px; }
+.fw-card .answer { font-size: 0.8rem; font-weight: 600; }
+
+/* Roadmap */
+.roadmap-phase { display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.roadmap-phase:last-child { border-bottom: none; }
+.phase-num { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 14px; font-weight: 700; flex-shrink: 0; }
+.phase-done { background: var(--green-glow); color: var(--green); border: 1px solid rgba(34,197,94,0.25); }
+.phase-partial { background: var(--amber-glow); color: var(--amber); border: 1px solid rgba(245,158,11,0.25); }
+.phase-planned { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+.phase-info { flex: 1; }
+.phase-title { font-weight: 700; font-size: 0.95rem; }
+.phase-status { font-size: 0.75rem; font-family: var(--mono); margin-top: 2px; }
+.phase-desc { font-size: 0.8rem; color: var(--text-dim); margin-top: 6px; }
+
+/* Pricing */
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 24px; }
+.pricing-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; text-align: center; position: relative; }
+.pricing-card.featured { border-color: var(--accent); box-shadow: 0 0 40px rgba(99,102,241,0.15); }
+.pricing-card.featured::before { content: 'RECOMMENDED'; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: var(--accent); color: white; font-size: 10px; font-weight: 700; letter-spacing: 1px; padding: 3px 12px; border-radius: 4px; }
+.pricing-tier { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.pricing-price { font-size: 2.2rem; font-weight: 900; font-family: var(--mono); margin-bottom: 4px; }
+.pricing-period { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 16px; }
+.pricing-features { list-style: none; text-align: left; font-size: 0.8rem; color: var(--text-dim); }
+.pricing-features li { padding: 6px 0; border-bottom: 1px solid rgba(42,42,62,0.5); display: flex; gap: 8px; }
+.pricing-features li::before { content: '\2713'; color: var(--green); font-weight: 700; }
+
+/* Comparison table */
+.compare-table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 0.85rem; }
+.compare-table th { text-align: left; padding: 12px 16px; background: var(--surface-2); border-bottom: 2px solid var(--border); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.compare-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.compare-table tr:hover td { background: rgba(99,102,241,0.04); }
+
+/* Code block */
+.code-block { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; font-family: var(--mono); font-size: 12px; line-height: 1.8; color: var(--text-dim); overflow-x: auto; margin: 16px 0; white-space: pre; }
+.code-block .comment { color: var(--text-muted); }
+.code-block .highlight { color: var(--green); font-weight: 600; }
+.code-block .accent { color: var(--accent-light); }
+.code-block .amber { color: var(--amber); }
+
+/* Section headers */
+.section-header { margin-bottom: 32px; }
+.section-label { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--accent-light); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.section-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; }
+.section-desc { font-size: 0.95rem; color: var(--text-dim); max-width: 680px; }
+
+/* Findings */
+.finding { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.finding:last-child { border-bottom: none; }
+.finding-num { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--accent-light); background: var(--accent-glow); width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(99,102,241,0.2); }
+.finding-text { font-size: 0.875rem; color: var(--text-dim); line-height: 1.6; }
+.finding-text strong { color: var(--text); }
+
+/* Pitch */
+.pitch-block { background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(168,85,247,0.08)); border: 1px solid rgba(99,102,241,0.2); border-radius: 12px; padding: 32px; text-align: center; margin: 32px 0; }
+.pitch-block blockquote { font-size: 1.1rem; font-weight: 500; line-height: 1.8; color: var(--text); font-style: italic; max-width: 800px; margin: 0 auto; }
+
+/* Pretext container */
+#pretext-demo { margin: 24px 0; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; min-height: 60px; font-size: 0.85rem; color: var(--text-dim); }
+
+/* CTA */
+.cta-section { text-align: center; padding: 64px 0; }
+.cta-section h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 12px; }
+.cta-section p { color: var(--text-dim); margin-bottom: 24px; max-width: 500px; margin-left: auto; margin-right: auto; }
+.cta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; background: linear-gradient(135deg, var(--accent), var(--purple)); color: white; font-size: 0.95rem; font-weight: 700; border-radius: 10px; text-decoration: none; transition: all 0.2s; box-shadow: 0 4px 24px rgba(99,102,241,0.3); }
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(99,102,241,0.4); }
+
+.footer { text-align: center; padding: 32px 0; font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--border); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 1.8rem; }
+  .hero-stats { gap: 20px; }
+  .hero-stat .val { font-size: 1.5rem; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .framework-grid { grid-template-columns: repeat(2, 1fr); }
+  section { padding: 40px 0; }
+  .deliverable-row { flex-wrap: wrap; }
+  .compare-table { font-size: 0.75rem; }
+  .compare-table th, .compare-table td { padding: 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Terminal Bar -->
+<div class="terminal-bar">
+  <div class="terminal-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+  <div class="terminal-title">Claude Code v2.1.87 &mdash; Opus 4.6 (1M context) &middot; Claude Max</div>
+  <span class="terminal-badge">SESSION RECAP</span>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-label">ListMagic &middot; Session Recap &middot; April 1, 2026</div>
+    <h1>From Discovery Call to Deployed Interactive Map in One Session</h1>
+    <p class="hero-sub">A single Claude Code session that delivered a client-facing interactive audience map, CMO brief, market intelligence report, 10-phase platform roadmap, product framework, and pricing strategy&mdash;all committed, deployed, and live.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="val">6</div><div class="label">Deliverables Deployed</div></div>
+      <div class="hero-stat"><div class="val">10</div><div class="label">Roadmap Phases</div></div>
+      <div class="hero-stat"><div class="val">59,600</div><div class="label">Contacts Mapped</div></div>
+      <div class="hero-stat"><div class="val">4</div><div class="label">Audiences Built</div></div>
+      <div class="hero-stat"><div class="val">$0</div><div class="label">Data COGS</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Deliverables -->
+<section class="section-border">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Deliverables</div>
+      <div class="section-title">What Was Built &amp; Deployed</div>
+      <div class="section-desc">Every item below is live, committed to GitHub, and deployed on Netlify.</div>
+    </div>
+
+    <div class="deliverable-row">
+      <div class="del-status">&#10003;</div>
+      <div class="del-info">
+        <div class="del-name">SalesMatch Interactive Explorer</div>
+        <div class="del-detail">MapLibre GL choropleth &middot; 4 audiences &middot; 14 filter dimensions &middot; ZIP click-select &middot; share links with full state</div>
+      </div>
+      <a class="del-link" href="https://salesmatch-explorer.netlify.app" target="_blank" rel="noopener noreferrer">Open Explorer &rarr;</a>
+    </div>
+
+    <div class="deliverable-row">
+      <div class="del-status">&#10003;</div>
+      <div class="del-info">
+        <div class="del-name">CMO Brief (Craig &rarr; Micha)</div>
+        <div class="del-detail">One-pager with audience math, explore buttons per audience, Calendly CTA, and the business case for intent-powered targeting</div>
+      </div>
+      <a class="del-link" href="https://salesmatch-brief.netlify.app" target="_blank" rel="noopener noreferrer">Open Brief &rarr;</a>
+    </div>
+
+    <div class="deliverable-row">
+      <div class="del-status">&#10003;</div>
+      <div class="del-info">
+        <div class="del-name">Market Intelligence Report</div>
+        <div class="del-detail">Competitive landscape &middot; 30+ pricing data points &middot; TAM analysis &middot; 4-tier pricing strategy &middot; GTM roadmap</div>
+      </div>
+      <a class="del-link" href="https://salesmatch-brief.netlify.app/market-report.html" target="_blank" rel="noopener noreferrer">Open Report &rarr;</a>
+    </div>
+
+    <div class="deliverable-row">
+      <div class="del-status">&#10003;</div>
+      <div class="del-info">
+        <div class="del-name">Unified Platform Roadmap</div>
+        <div class="del-detail">10-phase convergence plan for ListMagic + ArkData + IntentCore &middot; synced to agent orchestra omni-context</div>
+      </div>
+      <a class="del-link" href="#roadmap">View Below &darr;</a>
+    </div>
+
+    <div class="deliverable-row">
+      <div class="del-status">&#10003;</div>
+      <div class="del-info">
+        <div class="del-name">Funnel Visualizer Product Spec</div>
+        <div class="del-detail">React Flow node canvas &middot; WHO&middot;WHAT&middot;3WHEREs&middot;WHEN framework &middot; ZoomInfo parity map &middot; per-avatar paths</div>
+      </div>
+      <a class="del-link" href="#framework">View Below &darr;</a>
+    </div>
+
+    <div class="deliverable-row">
+      <div class="del-status">&#10003;</div>
+      <div class="del-info">
+        <div class="del-name">TTO Competitive Analysis</div>
+        <div class="del-detail">Copy teardown of "Trifecta Targeting Offer" &middot; WHO vs WHAT positioning &middot; synergistic upsell strategy</div>
+      </div>
+      <a class="del-link" href="#tto">View Below &darr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4 Audiences -->
+<section class="section-border">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">SalesMatch Audiences</div>
+      <div class="section-title">4 Live Audiences, Mapped &amp; Explorable</div>
+      <div class="section-desc">Built for Craig Emslie (Sales Match) &middot; CMO Micha &middot; $350/day Meta spend &middot; $2K current CAC</div>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr><th>Audience</th><th>Type</th><th>Size</th><th>Sizing</th><th style="text-align:center">Explore</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CXOs searching "Sales Hiring"</strong><br><span style="color:var(--text-dim);font-size:0.8rem">$1M&ndash;$25M revenue &middot; Age 20&ndash;50 &middot; Verified email</span></td>
+          <td><span style="color:var(--accent-light);font-weight:600">Premade</span></td>
+          <td style="font-family:var(--mono);font-weight:700">7,100</td>
+          <td>Revenue</td>
+          <td style="text-align:center"><a class="del-link" href="https://salesmatch-explorer.netlify.app/?topic=sales_revenue&dataset=sales_revenue" target="_blank" rel="noopener noreferrer">Map &rarr;</a></td>
+        </tr>
+        <tr>
+          <td><strong>CXOs searching "Sales Hiring"</strong><br><span style="color:var(--text-dim);font-size:0.8rem">1&ndash;250 employees &middot; Age 20&ndash;50 &middot; Verified email</span></td>
+          <td><span style="color:var(--accent-light);font-weight:600">Premade</span></td>
+          <td style="font-family:var(--mono);font-weight:700">13,000</td>
+          <td>Headcount</td>
+          <td style="text-align:center"><a class="del-link" href="https://salesmatch-explorer.netlify.app/?topic=sales_revenue&dataset=sales_headcount" target="_blank" rel="noopener noreferrer">Map &rarr;</a></td>
+        </tr>
+        <tr>
+          <td><strong>CXOs searching "CSM Hiring"</strong><br><span style="color:var(--text-dim);font-size:0.8rem">$1M&ndash;$25M revenue &middot; Age 20&ndash;50 &middot; Verified email</span></td>
+          <td><span style="color:var(--amber);font-weight:600">Keyword</span></td>
+          <td style="font-family:var(--mono);font-weight:700">21,000</td>
+          <td>Revenue</td>
+          <td style="text-align:center"><a class="del-link" href="https://salesmatch-explorer.netlify.app/?topic=sales_revenue&dataset=csm_revenue" target="_blank" rel="noopener noreferrer">Map &rarr;</a></td>
+        </tr>
+        <tr>
+          <td><strong>CXOs searching "CSM Hiring"</strong><br><span style="color:var(--text-dim);font-size:0.8rem">1&ndash;250 employees &middot; Age 20&ndash;50 &middot; Verified email</span></td>
+          <td><span style="color:var(--amber);font-weight:600">Keyword</span></td>
+          <td style="font-family:var(--mono);font-weight:700">~18,500</td>
+          <td>Headcount</td>
+          <td style="text-align:center"><a class="del-link" href="https://salesmatch-explorer.netlify.app/?topic=sales_revenue&dataset=csm_headcount" target="_blank" rel="noopener noreferrer">Map &rarr;</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Framework -->
+<section class="section-border" id="framework">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Product Vision</div>
+      <div class="section-title">WHO &middot; WHAT &middot; 3 WHEREs &middot; WHEN</div>
+      <div class="section-desc">Every marketing decision exists at the intersection of two questions and four dimensions.</div>
+    </div>
+
+    <div class="framework-grid">
+      <div class="fw-card">
+        <div class="dim" style="color:var(--accent-light)">WHO</div>
+        <div class="question">Who are we targeting?</div>
+        <div class="answer" style="color:var(--accent-light)">Intent Audiences<br><span style="font-weight:400;color:var(--text-dim)">ListMagic &middot; 3rd party signals</span></div>
+      </div>
+      <div class="fw-card">
+        <div class="dim" style="color:var(--purple)">WHAT</div>
+        <div class="question">What do they see?</div>
+        <div class="answer" style="color:var(--purple)">Creative Assets<br><span style="font-weight:400;color:var(--text-dim)">PersonaCopy AI &middot; UglyAds</span></div>
+      </div>
+      <div class="fw-card">
+        <div class="dim" style="color:var(--cyan)">WHERE <span style="font-size:10px">(location)</span></div>
+        <div class="question">Where are they physically?</div>
+        <div class="answer" style="color:var(--cyan)">Geographic Map<br><span style="font-weight:400;color:var(--text-dim)">MapLibre GL &middot; County/ZIP</span></div>
+      </div>
+      <div class="fw-card">
+        <div class="dim" style="color:var(--green)">WHERE <span style="font-size:10px">(channel)</span></div>
+        <div class="question">Where do we reach them?</div>
+        <div class="answer" style="color:var(--green)">Distribution<br><span style="font-weight:400;color:var(--text-dim)">Meta &middot; DSP &middot; Email &middot; LinkedIn</span></div>
+      </div>
+      <div class="fw-card">
+        <div class="dim" style="color:var(--amber)">WHERE <span style="font-size:10px">(journey)</span></div>
+        <div class="question">Where in the buying process?</div>
+        <div class="answer" style="color:var(--amber)">Funnel Stage<br><span style="font-weight:400;color:var(--text-dim)">Awareness &rarr; Evaluation</span></div>
+      </div>
+      <div class="fw-card">
+        <div class="dim" style="color:var(--red)">WHEN</div>
+        <div class="question">When did they signal intent?</div>
+        <div class="answer" style="color:var(--red)">Intent Strength<br><span style="font-weight:400;color:var(--text-dim)">3rd party &rarr; 1st party &rarr; Hand raised</span></div>
+      </div>
+    </div>
+
+    <div class="pitch-block">
+      <blockquote>"We show you <strong>who</strong> is searching for what you sell, <strong>what</strong> they need to see to convert, <strong>where</strong> they are on the map, <strong>where</strong> to reach them across channels, <strong>where</strong> they are in the buying journey, and <strong>when</strong> they signal real intent&mdash;from a keyword search all the way to landing on your pricing page."</blockquote>
+    </div>
+
+    <!-- Intent Hierarchy -->
+    <div style="margin-top:32px">
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:16px">Intent Signal Hierarchy</h3>
+      <div class="code-block"><span class="comment">// WEAKEST ──────────────────────────────────────── STRONGEST</span>
+
+<span class="accent">3rd Party Intent</span>          <span class="amber">1st Party Intent</span>           <span class="highlight">Hand Raised</span>
+<span class="comment">(cookie ocean)            (your website)             (form/call)</span>
+─────────────────────    ─────────────────────      ────────────────
+"Searched for sales      "Visited your pricing      "Booked a call
+ hiring on the web"       page 3x this week"         on Calendly"
+
+<span class="accent">ListMagic audiences</span>  &rarr;   <span class="amber">ArkData pixel events</span>   &rarr;   <span class="highlight">CRM conversion</span>
+<span class="comment">(20B signals/week)       (visitor ID + behavior)    (form, chat, call)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Roadmap -->
+<section class="section-border" id="roadmap">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Unified Roadmap</div>
+      <div class="section-title">10 Phases: Manual Service &rarr; Self-Serve SaaS</div>
+      <div class="section-desc">Converges IntentCore (3rd party intent) + ArkData (1st party pixel) + ListMagic (audience hub) into one platform.</div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="phase-num phase-done">1</div>
+      <div class="phase-info">
+        <div class="phase-title">Filter Validation Sweep</div>
+        <div class="phase-status" style="color:var(--green)">COMPLETE &mdash; 480 combos, 1,880 probes, 91% classifiable</div>
+        <div class="phase-desc">Probe grid (Gender&times;Homeowner&times;Married&times;Seniority&times;Children&times;Age). Layer 1 sweeps. Estimator v3: 46% within &plusmn;25% accuracy.</div>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="phase-num phase-done">2</div>
+      <div class="phase-info">
+        <div class="phase-title">Filter Interaction Mapping</div>
+        <div class="phase-status" style="color:var(--green)">COMPLETE &mdash; Seniority drives variance (R&sup2; 0.73&ndash;1.00)</div>
+        <div class="phase-desc">Cross-grid analysis. Estimator calibrated with per-anchor retention tables.</div>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="phase-num phase-partial">3</div>
+      <div class="phase-info">
+        <div class="phase-title">Voice/Text &rarr; Structured Filters (AI Layer)</div>
+        <div class="phase-status" style="color:var(--amber)">PARTIALLY PROVEN &mdash; manual extraction worked on Craig call</div>
+        <div class="phase-desc">Voice capture (Web Audio API &rarr; Whisper), recording upload, Claude API extraction with 13,856-line taxonomy as context.</div>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="phase-num phase-partial">4</div>
+      <div class="phase-info">
+        <div class="phase-title">Automated Multi-Audience Generation</div>
+        <div class="phase-status" style="color:var(--amber)">PIPELINE EXISTS &mdash; needs orchestration</div>
+        <div class="phase-desc">Filter JSON &rarr; 2-4 parallel VacuumEngine builds &rarr; CSV exports &rarr; dataset JSON. GENERATE 500 bug is #1 blocker.</div>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="phase-num phase-partial">5</div>
+      <div class="phase-info">
+        <div class="phase-title">Instant Interactive Map Generation</div>
+        <div class="phase-status" style="color:var(--amber)">TEMPLATE PROVEN &mdash; SalesMatch Explorer is the reusable base</div>
+        <div class="phase-desc">Dataset &rarr; template clone &rarr; inject data + branding &rarr; Netlify deploy &rarr; shareable URL in &lt;60s.</div>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="phase-num phase-planned">6</div>
+      <div class="phase-info">
+        <div class="phase-title">Voice-to-Map Pipeline (Full Product)</div>
+        <div class="phase-status" style="color:var(--text-muted)">DESIGN PHASE &mdash; target: 5 min end-to-end</div>
+        <div class="phase-desc">User speaks &rarr; AI extracts &rarr; audiences build &rarr; map deploys &rarr; shareable link. Chains Phases 3&rarr;4&rarr;5.</div>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="phase-num phase-planned">7</div>
+      <div class="phase-info">
+        <div class="phase-title">Auth + Multi-Tenancy + Meta Sync</div>
+        <div class="phase-status" style="color:var(--text-muted)">PLANNED &mdash; core monetization unlock</div>
+        <div class="phase-desc">Firebase Auth, tenant isolation, RBAC. Auto-refresh Meta custom audiences weekly.</div>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="phase-num phase-planned">8</div>
+      <div class="phase-info">
+        <div class="phase-title">ArkData Pixel + DSP Integration</div>
+        <div class="phase-status" style="color:var(--text-muted)">PLANNED</div>
+        <div class="phase-desc">1st party intent merged with 3rd party. Display ads + email + LinkedIn activation.</div>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="phase-num phase-planned">9</div>
+      <div class="phase-info">
+        <div class="phase-title">Visual Funnel Builder</div>
+        <div class="phase-status" style="color:var(--text-muted)">PLANNED &mdash; React Flow node canvas</div>
+        <div class="phase-desc">Static funnel + unified alignment + draggable builder. ZoomInfo parity with 6 advantages.</div>
+      </div>
+    </div>
+
+    <div class="roadmap-phase">
+      <div class="phase-num phase-planned">10</div>
+      <div class="phase-info">
+        <div class="phase-title">Self-Serve SaaS + Embeddable Widget</div>
+        <div class="phase-status" style="color:var(--text-muted)">PLANNED &mdash; Free / $149 / $497 / $1,497</div>
+        <div class="phase-desc">Stripe billing, usage metering, free tier PLG wedge. iframe widget SDK for any SaaS.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="section-border">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Pricing Strategy</div>
+      <div class="section-title">Four Tiers: PLG Wedge &rarr; Enterprise</div>
+      <div class="section-desc">Positioned between Apollo ($0&ndash;$119/user) and ZoomInfo ($15&ndash;60K/yr). $0 data COGS enables a free tier competitors can't match.</div>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-tier" style="color:var(--text-dim)">Free</div>
+        <div class="pricing-price">$0</div>
+        <div class="pricing-period">forever</div>
+        <ul class="pricing-features">
+          <li>100 exports/month</li>
+          <li>Blurred map preview</li>
+          <li>1 audience</li>
+          <li>1 user</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-tier" style="color:var(--accent-light)">Pro</div>
+        <div class="pricing-price">$149</div>
+        <div class="pricing-period">/month</div>
+        <ul class="pricing-features">
+          <li>2,000 exports/month</li>
+          <li>Full interactive map</li>
+          <li>5 audiences</li>
+          <li>3 users</li>
+          <li>Voice-to-audience</li>
+          <li>Weekly refresh</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-tier" style="color:var(--amber)">Growth</div>
+        <div class="pricing-price">$497</div>
+        <div class="pricing-period">/month</div>
+        <ul class="pricing-features">
+          <li>10,000 exports/month</li>
+          <li>Funnel view</li>
+          <li>20 audiences</li>
+          <li>10 users</li>
+          <li>White-label maps</li>
+          <li>API access</li>
+          <li>Meta sync</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-tier" style="color:var(--purple)">Enterprise</div>
+        <div class="pricing-price">$1,497</div>
+        <div class="pricing-period">/month</div>
+        <ul class="pricing-features">
+          <li>50,000 exports/month</li>
+          <li>Full funnel builder</li>
+          <li>Unlimited audiences</li>
+          <li>Unlimited users</li>
+          <li>DSP activation</li>
+          <li>ArkData pixel</li>
+          <li>CRM integration</li>
+          <li>Dedicated support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TTO Analysis -->
+<section class="section-border" id="tto">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Competitive Analysis</div>
+      <div class="section-title">TTO (Copy Framework) vs ListMagic (Data Platform)</div>
+      <div class="section-desc">They sell the WHAT (better copy trains better targeting). We sell the WHO (better data bypasses the need for the algorithm to learn).</div>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr><th style="width:30%">Dimension</th><th style="width:35%">TTO (Them)</th><th style="width:35%">ListMagic (Us)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Core thesis</strong></td><td>Ad copy IS the targeting&mdash;write better hooks so Meta's AI finds better people</td><td>Override the algorithm with known buyers&mdash;feed Meta audiences that ARE qualified</td></tr>
+        <tr><td><strong>Time to value</strong></td><td>Client learns framework, writes copy, tests same day</td><td>Audience built + mapped before the call is over</td></tr>
+        <tr><td><strong>Scalability</strong></td><td>Infinite (info product)</td><td>Bottlenecked by Shaw until Phase 6 automates it</td></tr>
+        <tr><td><strong>Proof quality</strong></td><td>"Here's the framework, here's examples"</td><td>"Here's 7,100 real decision-makers on a map, right now"</td></tr>
+        <tr><td><strong>Pixel training</strong></td><td>Fires on whoever engages with good copy</td><td>Fires on people we already verified are searching</td></tr>
+        <tr><td><strong>Dependency</strong></td><td>Requires client to be good at copywriting</td><td>Requires pressing a button</td></tr>
+      </tbody>
+    </table>
+
+    <div class="pitch-block" style="margin-top:24px;background:linear-gradient(135deg, rgba(34,197,94,0.06), rgba(6,182,212,0.06));border-color:rgba(34,197,94,0.15);">
+      <blockquote style="font-size:1rem">"Your TTO copy is doing half the job. We do the other half before the ad even runs. Combined, Meta's pixel trains on the intersection: financially qualified <em>(our data)</em> AND motivated <em>(your copy engaged them)</em>."</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- Key Findings -->
+<section class="section-border">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Technical Findings</div>
+      <div class="section-title">6 Critical Lessons from This Session</div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-num">1</div>
+      <div class="finding-text"><strong>MapLibre maxzoom on layers breaks zoom-back rendering.</strong> Counties vanish after zooming past maxzoom. Fix: never use maxzoom on fill/line layers, use setPaintProperty in onZoom handler instead of interpolation expressions.</div>
+    </div>
+    <div class="finding">
+      <div class="finding-num">2</div>
+      <div class="finding-text"><strong>MapLibre opacity interpolation expressions cause disappearing layers.</strong> Counties vanished at z5 despite correct expressions. Fix: flat initial opacity + manual setPaintProperty in onZoom callback.</div>
+    </div>
+    <div class="finding">
+      <div class="finding-num">3</div>
+      <div class="finding-text"><strong>setFeatureState silently fails for unloaded tiles.</strong> Only 7/960 counties get density on first apply. Fix: re-apply on every sourcedata + moveend event, register handlers ONCE in [mapReady]-only effect, read data from refs.</div>
+    </div>
+    <div class="finding">
+      <div class="finding-num">4</div>
+      <div class="finding-text"><strong>PERSONAL_STATE disagrees with SKIPTRACE_STATE 12.2%.</strong> Caused phantom dots outside filtered state. Fix: use SKIPTRACE_* columns only for all geo aggregation.</div>
+    </div>
+    <div class="finding">
+      <div class="finding-num">5</div>
+      <div class="finding-text"><strong>Client deliverable template proven end-to-end.</strong> Call transcript &rarr; ICP &rarr; 4 audiences &rarr; interactive map &rarr; CMO brief in ~4 hours manual. Target: 5 minutes automated via Phase 6 pipeline.</div>
+    </div>
+    <div class="finding">
+      <div class="finding-num">6</div>
+      <div class="finding-text"><strong>GENERATE HTTP 500 is still the #1 blocker.</strong> formatCurrencyLabel must double the $ (e.g. $$500,000). Router State Tree must be URI-encoded. Deployment ID must be auto-detected, never hardcoded.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Proven Pattern -->
+<section class="section-border">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Proven Template</div>
+      <div class="section-title">The Repeatable Client Deliverable Pattern</div>
+      <div class="section-desc">Validated with the SalesMatch engagement. Every future client follows this exact flow.</div>
+    </div>
+
+    <div class="code-block"><span class="comment">// The Pipeline (manual today, automated in Phase 6)</span>
+
+<span class="highlight">Step 1:</span> Discovery call (or voice recording upload)
+        <span class="accent">&rarr; Extract ICP: age, gender, seniority, company size, intent topics</span>
+
+<span class="highlight">Step 2:</span> Build 2-4 audience variants
+        <span class="accent">&rarr; Offer A (revenue sizing) + Offer B (headcount sizing)</span>
+        <span class="accent">&rarr; Topic 1 (premade) + Topic 2 (keyword)</span>
+
+<span class="highlight">Step 3:</span> VacuumEngine &rarr; CSV exports &rarr; convert-csv.py
+        <span class="accent">&rarr; Compact JSON with 74-column enrichment, skiptrace-only geo</span>
+
+<span class="highlight">Step 4:</span> Clone map template &rarr; inject data + branding
+        <span class="accent">&rarr; 14 filter dimensions, 9 chart cards, ZIP click-select</span>
+
+<span class="highlight">Step 5:</span> Deploy to Netlify &rarr; shareable URL
+        <span class="accent">&rarr; salesmatch-explorer.netlify.app/?topic=X&amp;dataset=Y</span>
+
+<span class="highlight">Step 6:</span> Generate CMO brief + Calendly CTA
+        <span class="accent">&rarr; salesmatch-brief.netlify.app</span>
+
+<span class="amber">Today:</span>  ~4 hours manual
+<span class="highlight">Target:</span> ~5 minutes automated (Phase 6)</div>
+  </div>
+</section>
+
+<!-- Pretext Demo -->
+<section class="section-border">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Powered By</div>
+      <div class="section-title">Pretext: Zero-Reflow Text Measurement</div>
+      <div class="section-desc">This page uses <a href="https://github.com/ShawCole/pretext" style="color:var(--accent-light)">@chenglou/pretext</a> for responsive text layout without DOM measurements. Resize your browser to see text reflow calculated purely through arithmetic.</div>
+    </div>
+    <div id="pretext-demo">Loading pretext demo...</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="container">
+  <div class="cta-section">
+    <h2>Ready to see your audience on the map?</h2>
+    <p>Four custom audiences are live and ready to sync to your Meta account. Setup takes minutes. The pilot costs nothing.</p>
+    <a class="cta-btn" href="https://calendly.com/shaw-listmagic/45min" target="_blank" rel="noopener noreferrer">Book a 45-Min Call &rarr;</a>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="container">
+    ListMagic.ai &middot; Built with Claude Code (Opus 4.6, 1M context) &middot; Session: April 1, 2026<br>
+    <span style="color:var(--text-muted)">$0 data COGS &middot; 74-column enrichment &middot; 20B intent signals/week</span>
+  </div>
+</div>
+
+<script type="module">
+import { prepareWithSegments, layoutWithLines } from '@chenglou/pretext';
+
+const demoEl = document.getElementById('pretext-demo');
+const demoText = "WHO is searching for what you sell. WHAT they need to see to convert. WHERE they are on the map, WHERE to reach them across channels, WHERE they are in the buying journey, and WHEN they signal real intent \u2014 from a keyword search all the way to landing on your pricing page. This text is measured and laid out using Pretext's pure-arithmetic engine \u2014 zero DOM reflow, zero getBoundingClientRect, zero layout thrashing.";
+const font = '500 15px Inter';
+
+function renderDemo() {
+  const width = demoEl.clientWidth - 40;
+  if (width <= 0) return;
+  try {
+    const prepared = prepareWithSegments(demoText, font);
+    const result = layoutWithLines(prepared, width, 24);
+
+    // Clear existing children safely
+    while (demoEl.firstChild) {
+      demoEl.removeChild(demoEl.firstChild);
+    }
+
+    const info = document.createElement('div');
+    info.style.cssText = 'font-family:var(--mono);font-size:11px;color:var(--accent-light);margin-bottom:12px;';
+    info.textContent = 'pretext: ' + result.lineCount + ' lines \u00b7 ' + Math.round(result.height) + 'px height \u00b7 ' + Math.round(width) + 'px width \u00b7 0 DOM reflows';
+    demoEl.appendChild(info);
+
+    result.lines.forEach(function(line) {
+      const div = document.createElement('div');
+      div.style.cssText = 'white-space:pre;line-height:24px;';
+      div.textContent = line.text;
+      demoEl.appendChild(div);
+    });
+  } catch(e) {
+    demoEl.textContent = 'Pretext demo: ' + e.message;
+  }
+}
+
+if (document.fonts) {
+  document.fonts.ready.then(function() { renderDemo(); });
+} else {
+  setTimeout(renderDemo, 500);
+}
+
+let resizeTimer;
+window.addEventListener('resize', function() {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(renderDemo, 100);
+});
+</script>
+</body>
+</html>
